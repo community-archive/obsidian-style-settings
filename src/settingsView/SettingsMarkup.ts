@@ -1,3 +1,4 @@
+import { ResetModal } from '../ResetModal';
 import { CSSSetting, ParsedCSSSettings } from '../SettingHandlers';
 import { ErrorList } from '../Utils';
 import CSSSettingsPlugin from '../main';
@@ -190,8 +191,10 @@ export class SettingsMarkup extends Component {
 					level: 0,
 					collapsed: s.collapsed ?? true,
 					resetFn: () => {
-						plugin.settingsManager.clearSection(s.id);
-						this.rerender();
+						new ResetModal(this.app, s.name, () => {
+							plugin.settingsManager.clearSection(s.id);
+							this.rerender();
+						}).open();
 					},
 				},
 				...s.settings,
